@@ -75,7 +75,7 @@ sub, sup { line-height: 0.5em; }
 .alignnone, .block { display: block; clear: both; }
 body { font-family: Georgia, "Times New Roman", Times, serif; color: #111; }
 body{
-background: url("http://localhost/business/wp-content/uploads/2013/04/bg-body.jpg") repeat scroll 0 0 transparent;
+background: none repeat scroll 0 0 transparent;
 }
 a { color: #d00; text-decoration: none; }
 #container { width: 900px; margin-top: 25px; margin-right: auto; margin-left: auto; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
@@ -435,7 +435,7 @@ float:right;
 float:right;
 }
 #search input[type="text"] {
-    background: url(http://localhost/business/wp-content/uploads/2013/04/search-white.png) no-repeat 10px 6px #fcfcfc;
+    background: none no-repeat 10px 6px #fcfcfc;
     border: 1px solid #d1d1d1;
     font: italic 12px Arial,Helvetica,Sans-serif;
     color: #bebebe;
@@ -1583,7 +1583,7 @@ padding-bottom: 20px;
 }
 
 .view2 a.info2 {
-   background:url(http://localhost/business/wp-content/uploads/2013/04/link.png) center no-repeat;
+   background:none center no-repeat;
    display: inline-block;
    text-decoration: none;
    padding:0;
@@ -1788,7 +1788,7 @@ padding-left:150px;
 .pricing_box ul li { line-height: 4em; padding-left: 20px!important; margin-left:0; list-style-type: none!important;}
 .pricing_box ul li.odd { background: #F9F9F9;}
 .pricing_box ul li.even { background: #fff;}
-.pricing_box strong { background: url(http://localhost/business/wp-content/uploads/2013/04/price.sprite.png) no-repeat 0 -9999px; height: 12px; padding-left: 20px; font-style: normal; color: gray; }
+.pricing_box strong { background: none no-repeat 0 -9999px; height: 12px; padding-left: 20px; font-style: normal; color: gray; }
 .pricing_box strong.no { background-position: 0 0;}
 .pricing_box strong.yes { background-position: 0 -15px;}
 .pricing_box strong.single { background-position: 0 -30px; }
@@ -3025,7 +3025,7 @@ text-shadow: none;
 	height:100px;
 	position:relative;
 	margin:0 auto;
-	background:url(http://localhost/business/wp-content/uploads/2013/04/testimonial_bg.png) no-repeat;
+	background:none no-repeat;
 	-moz-box-shadow:inset 0px 2px 8px #333; /* FF3.5+ */
 -webkit-box-shadow:inset 0px 5px 25px #000; /* Saf3.0+*/
 box-shadow:inset 0px 2px 8px #333; /* Opera 10.5, IE 9 */
@@ -3186,7 +3186,7 @@ text-shadow: none;
 	height:100px;
 	position:relative;
 	margin:0 auto;
-	background:url(http://localhost/business/wp-content/uploads/2013/04/testimonial_bg.png) no-repeat;
+	background:none no-repeat;
 	-moz-box-shadow:inset 0px 2px 8px #333; /* FF3.5+ */
 -webkit-box-shadow:inset 0px 5px 25px #000; /* Saf3.0+*/
 box-shadow:inset 0px 2px 8px #333; /* Opera 10.5, IE 9 */
