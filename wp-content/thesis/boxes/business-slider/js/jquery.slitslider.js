@@ -165,10 +165,26 @@
 		},
 		_navigate : function( dir, pos ) {
 			
-			if( this.isAnimating || this.slidesCount < 2 ) {
-			
+			if( this.slidesCount < 2 ) {
+
 				return false;
-			
+
+			}
+
+			// SB2 fix: a click during an animation finishes it at once instead of being ignored
+			if( this.isAnimating ) {
+
+				if( this._finishNavigate ) {
+
+					this._finishNavigate();
+
+				}
+				else {
+
+					return false;
+
+				}
+
 			}
 
 			this.isAnimating = true;
@@ -254,97 +270,98 @@
 				'transition' : 'all ' + this.options.speed + 'ms ease-in-out'
 			};
 
-			// add the 2 slices and animate them
-			$movingSlide.css( 'z-index', this.slidesCount )
-						.find( 'div.sl-content-wrapper' )
+			// SB2 fix: build both slices first, then animate them. The original code relied on the
+			// browser drawing a frame within 50ms and on the transitionend event always firing.
+			// When either failed, the slider locked up and ignored the navigation dots.
+			$movingSlide.css( 'z-index', this.slidesCount );
+
+			var $slice1 = $movingSlide.find( 'div.sl-content-wrapper' )
 						.wrap( $( '<div class="sl-content-slice" />' ).css( transitionProp ) )
-						.parent()
-						.cond(
-							dir === 'prev', 
-							function() {
-							
-								var slice = this;
-								this.css( slice1Style );
-								setTimeout( function() {
-									
-									slice.css( resetStyle );
+						.parent(),
+				$slice2 = $slice1.clone().appendTo( $movingSlide );
 
-								}, 50 );
-										 
-							}, 
-							function() {
-								
-								var slice = this;
-								setTimeout( function() {
-									
-									slice.css( slice1Style );
+			$slice2.find( 'div.sl-content-wrapper' ).css( cssStyle );
 
-								}, 50 );
-						
-							}
-						)
-						.clone()
-						.appendTo( $movingSlide )
-						.cond(
-							dir === 'prev', 
-							function() {
-								
-								var slice = this;
-								this.css( slice2Style );
-								setTimeout( function() {
+			if( dir === 'prev' ) {
 
-									$currentSlide.addClass( 'sl-trans-back-elems' );
+				$slice1.css( slice1Style );
+				$slice2.css( slice2Style );
 
-									if( self.support ) {
+			}
 
-										slice.css( resetStyle ).on( self.transEndEventName, function() {
-
-											self._onEndNavigate( slice, $currentSlide, dir );
-
-										} );
-
-									}
-									else {
-
-										self._onEndNavigate( slice, $currentSlide, dir );
-
-									}
-
-								}, 50 );
-						
-							},
-							function() {
-								
-								var slice = this;
-								setTimeout( function() {
-
-									$nextSlide.addClass( 'sl-trans-elems' );
-									
-									if( self.support ) {
-
-										slice.css( slice2Style ).on( self.transEndEventName, function() {
-
-											self._onEndNavigate( slice, $currentSlide, dir );
-
-										} );
-
-									}
-									else {
-
-										self._onEndNavigate( slice, $currentSlide, dir );
-
-									}
-
-								}, 50 );
-								
-							}
-						)
-						.find( 'div.sl-content-wrapper' )
-						.css( cssStyle );
-			
 			$nextSlide.show();
+
+			var finished = false,
+				timer,
+				finish = function() {
+
+					if( finished ) {
+
+						return;
+
+					}
+
+					finished = true;
+					clearTimeout( timer );
+					$slice2.off( self.transEndEventName );
+					self._finishNavigate = null;
+					self._onEndNavigate( $slice2, $currentSlide, dir );
+
+				};
+
+			this._finishNavigate = finish;
+
+			if( !this.support ) {
+
+				finish();
+				return;
+
+			}
+
+			setTimeout( function() {
+
+				if( finished ) {
+
+					return;
+
+				}
+
+				// make the browser register the starting position, so the transition always runs
+				void $slice1[0].offsetWidth;
+
+				if( dir === 'prev' ) {
+
+					$currentSlide.addClass( 'sl-trans-back-elems' );
+					$slice1.css( resetStyle );
+					$slice2.css( resetStyle );
+
+				}
+				else {
+
+					$nextSlide.addClass( 'sl-trans-elems' );
+					$slice1.css( slice1Style );
+					$slice2.css( slice2Style );
+
+				}
+
+				// only the slice's own transition counts (not links or buttons inside it)
+				$slice2.on( self.transEndEventName, function( event ) {
+
+					if( event.target === this ) {
+
+						finish();
+
+					}
+
+				} );
+
+				// safety net in case the transitionend event never arrives
+				timer = setTimeout( finish, self.options.speed + 400 );
+
+			}, 50 );
 			
 		},
+
 		_validateValues : function( config ) {
 			
 			// OK, so we are restricting the angles and scale values here.

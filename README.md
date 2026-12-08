@@ -1,6 +1,6 @@
 # sb2advisors-site
 
-Static copy of the SB2 Consultants website (originally https://sb2consultants.com/, WordPress 7.1 with the Thesis theme), captured 2026-12-04 for re-hosting at **sb2advisors.com**.
+Static copy of the SB2 Advisors website (originally https://sb2consultants.com/, WordPress 7.1 with the Thesis theme), captured 2026-12-04 for re-hosting at **sb2advisors.com**.
 
 Plain HTML/CSS/JS, no build step and no server code. Each page lives at `<slug>/index.html`, so URLs match the original site.
 
@@ -11,8 +11,12 @@ Plain HTML/CSS/JS, no build step and no server code. Each page lives at `<slug>/
    - `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    - `CNAME` for `www` -> `mlopezcorstar.github.io`
 
+## Changes from the original
+- **Name:** the firm now reads "SB2 Advisors" everywhere (page titles, text, logo). The logo keeps the original SB2 mark and tagline; only the word was redrawn, in the original font (Bahnschrift Light). Generic words like "outside consultants" and the "Certified Management Consultant" credential are unchanged.
+- **Home slider:** `wp-content/thesis/boxes/business-slider/js/jquery.slitslider.js` is patched (search for "SB2 fix"). The original locked up halfway through a slide change when the browser was busy, so the dots stopped working. Now every slide change finishes, and a dot click during an animation jumps straight to the chosen slide.
+
 ## Known limits of the static copy
-- Email links still use `@sb2consultants.com` addresses; update them if mailboxes move.
+- Email links and the Mailchimp form address still use `sb2consultants.com`, because sb2advisors.com has no mailboxes yet. Update them once email moves to the new domain.
 - The newsletter form posts to Mailchimp and still works; there is no WordPress admin, comments, search, or RSS feed.
 - A few theme images/fonts were already missing (404) on the original site.
 - `sample-page/` is the WordPress default page that was live on the original site; delete it if unwanted.
