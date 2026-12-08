@@ -1,0 +1,62 @@
+/* Phone and tablet fixes for the copy of the original SB2 site.
+   The theme sets fixed pixel widths per screen size (460px for every phone, 940px for tablets),
+   so phones and tablets scrolled sideways and cut off text. Everything below only applies
+   under 1000px wide, so the desktop look is unchanged. */
+
+/* Bigger tap area for the slider dots (28px) without changing how they look */
+.nav-dots span::before { content: ""; position: absolute; top: -6px; right: -6px; bottom: -6px; left: -6px; }
+
+@media screen and (max-width: 1000px) {
+  /* Let the fixed-width boxes shrink to the screen */
+  #container, #header, #header-main, #header-left, #header-right, .columns, .columns > .content, .columns > .sidebar,
+  #slider-bottom, #recent-projects, #post-and-client, #latest-testim, .lat-news, .lat-news-main,
+  #business_welcome, #business_welcome_inner, #business-footer, #footer-bottom1-inner,
+  .thesis_clever_optin_inr, .thesis_business_optin_inr, #welcome-box {
+    max-width: 100% !important; box-sizing: border-box;
+  }
+  /* Home: "Some of our InSights" list */
+  #post-and-client { padding-left: 12px !important; padding-right: 12px !important; }
+  .lat-news-main { height: auto !important; overflow: hidden; padding-bottom: 6px !important; }
+  .lat-news-main h3 { height: auto !important; }
+  .lat-news-main p { width: auto !important; max-width: 100%; }
+  .lat-news-main a#read_more1 { padding-top: 4px !important; padding-bottom: 4px !important; display: inline-block; }
+  .post_content img { max-width: 100%; height: auto; }
+  /* Wide tables scroll inside themselves instead of widening the page */
+  .post_content table { display: block; max-width: 100%; overflow-x: auto; }
+  /* 16px text stops iPhones from zooming in when a box is tapped */
+  .thesis_business_optin_inr input.namer, .thesis_business_optin_inr input.emailr { font-size: 16px !important; }
+
+  /* Home: the three service boxes wrap to fit */
+  #services {
+    width: auto !important; height: auto !important; margin: 0 auto !important; padding: 30px 15px !important;
+    box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 20px;
+  }
+  #services .service, #services .service1 {
+    float: none !important; width: 290px !important; max-width: 100%; height: auto !important; margin: 0 !important; padding: 0 !important;
+  }
+  #services .service .thumb, #services .service1 .thumb, #services .service p, #services .service1 p { width: auto !important; max-width: 100%; }
+}
+
+@media screen and (max-width: 603px) {
+  /* Header: logo and menu centred, menu wraps compactly */
+  #header { padding-bottom: 6px !important; height: auto !important; }
+  #header-main { padding-left: 0 !important; padding-right: 0 !important; }
+  #header-main, #header-left, #header-right { height: auto !important; min-height: 0 !important; }
+  #business-logo, #business-logo a { float: none !important; text-align: center !important; width: auto !important; }
+  #business-logo img { margin: 0 auto !important; }
+  #menu-top-menu { float: none !important; text-align: center; margin: 4px 0 0 !important; height: auto !important; padding: 0 0 4px !important; }
+  #menu-top-menu > li { float: none !important; display: inline-block !important; }
+  #menu-top-menu > li > a { padding: 10px 7px 6px !important; margin: 0 !important; font-size: 17px !important; }
+
+  /* Home slider: readable headline and text */
+  .demo-2 .sl-slider-wrapper, .sl-slider-wrapper { height: 300px !important; }
+  .demo-2 .sl-slider h2 { font-size: 40px !important; line-height: 1.1 !important; padding: 36px 20px 12px !important; margin: 0 !important; width: auto !important; }
+  .demo-2 .sl-slider blockquote { font-size: 16px !important; padding: 0 20px !important; margin: 0 !important; width: auto !important; }
+  .demo-2 .sl-slider blockquote p { font-size: 16px !important; line-height: 1.45 !important; padding: 0 !important; margin: 0 !important; width: auto !important; }
+  .demo-2 .sl-slider blockquote cite a { padding-left: 0 !important; }
+
+  /* Red "Find out how" band */
+  #business_welcome { height: auto !important; padding: 18px 20px !important; box-sizing: border-box; }
+  #business_welcome_inner p { float: none !important; padding: 0 0 12px !important; width: auto !important; }
+  #business_welcome_button a { float: none !important; right: auto !important; display: inline-block; }
+}
